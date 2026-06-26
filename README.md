@@ -1,7 +1,7 @@
 # Deep Research API（LangGraph 版）
 
 > 基于 **LangGraph** 的深度研究 Agent 后端：输入主题 → 自动规划任务 → 联网检索 → 生成结构化 Markdown 报告。  
-> 配套前端仓库：[deep-research-web](https://github.com/chublur/deep-research-web)（Vue3 前端，可选）
+> 配套前端仓库：[deep-research-web](https://github.com/chublur/deep-research-web)（Vue3 前端）
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-0.4%2B-green)](https://langchain-ai.github.io/langgraph/)
