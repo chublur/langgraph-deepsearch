@@ -1,0 +1,46 @@
+# 智渊 NEXUS / deep_research — Ollama + API 本地 Docker 部署
+#
+# 快速开始：
+#   cd deep_research
+#   copy .env.example .env
+#   # 编辑 .env：注释云端块，启用「C. Docker Compose 内 Ollama」块，填写 TAVILY_API_KEY
+#   docker compose up -d
+#   docker compose exec ollama ollama pull qwen2.5:7b
+#   curl http://localhost:8001/healthz
+#
+# 说明：搜索仍需要 Tavily（或后续改为 duckduckgo）；LLM 走容器内 Ollama。
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: deep-research-ollama
+    # 宿主机 11434 若已被其他 Ollama 占用，改用 11435；容器内 api 仍走 ollama:11434
+    ports:
+      - "11435:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    gpus: all
+    environment:
+      # 模型常驻显存，避免每次请求重新加载
+      OLLAMA_KEEP_ALIVE: "24h"
+
+  api:
+    build: .
+    container_name: deep-research-api
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    environment:
+      # Docker 网络内访问 Ollama 服务名
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://ollama:11434
+    depends_on:
+      - ollama
+    restart: unless-stopped
+    volumes:
+      - ./notes:/app/notes
+
+volumes:
+  ollama_data:
