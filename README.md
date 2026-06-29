@@ -9,7 +9,25 @@
 
 ---
 
-## 项目亮点（面试速览）
+## 效果演示
+
+配套前端 [deep-research-web](https://github.com/chublur/deep-research-web) 联调后的界面示意（主题：*探索人工智能在 2026 年的重点突破*）：
+
+### 1. 输入研究主题
+
+![输入研究主题](docs/screenshots/01-input.png)
+
+### 2. 研究进行中：任务清单与 SSE 实时进度
+
+![研究进行中](docs/screenshots/02-researching.png)
+
+### 3. 研究完成：来源链接与任务总结
+
+![研究完成](docs/screenshots/03-completed.png)
+
+---
+
+## 项目亮点
 
 | 维度 | 说明 |
 |------|------|
@@ -55,7 +73,7 @@ src/deep_research/
 
 ## 快速开始
 
-### 方式一：本地开发（推荐面试演示前自测）
+### 方式一：本地开发
 
 ```powershell
 cd deep_research
@@ -137,19 +155,19 @@ VITE_API_BASE_URL=http://localhost:8001
 
 > 适合「展示 GitHub + 口头讲解」，不必现场 live demo。
 
-1. **30 秒 — 背景**  
+1. **— 背景**  
    「这是一个深度研究 Agent：用户输入主题，系统自动拆解子任务、联网搜索、汇总成报告。」
 
-2. **60 秒 — 架构**  
+2. **— 架构**  
    打开 `graph/builder.py`：「用 LangGraph 定义 plan → research → report 线性流水线；research 节点内循环执行搜索与总结。」
 
-3. **60 秒 — 亮点**  
+3. **— 亮点**  
    - `streaming/mapper.py`：图执行结果映射为 SSE 事件，与前端 TypedDict 对齐  
    - `config.py`：LLM 提供商可切换，支持 Ollama 本地部署  
    - `docker-compose.yml`：API + Ollama 一键起
 
-4. **30 秒 — 成果**  
-   展示截图或录屏：输入主题 → 任务清单 → 来源链接 → 最终 Markdown 报告。
+4. **— 成果**  
+   展示 [`docs/screenshots/`](docs/screenshots/) 中的截图：输入主题 → 任务清单 → 来源链接 → 最终 Markdown 报告。
 
 **建议准备的文件路径（面试时直接打开）：**
 
@@ -170,15 +188,3 @@ VITE_API_BASE_URL=http://localhost:8001
 
 ---
 
-## 文档
-
-| 文档 | 内容 |
-|------|------|
-| [`docs/LANGGRAPH_MIGRATION_GUIDE.md`](docs/LANGGRAPH_MIGRATION_GUIDE.md) | 从 HelloAgents 迁移到 LangGraph 的全过程 |
-| [`docs/DEPLOY_OLLAMA_DOCKER.md`](docs/DEPLOY_OLLAMA_DOCKER.md) | LangSmith + Ollama + Docker 部署 |
-
----
-
-## License
-
-MIT

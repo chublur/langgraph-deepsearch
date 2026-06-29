@@ -14,13 +14,11 @@ services:
   ollama:
     image: ollama/ollama:latest
     container_name: deep-research-ollama
-    # 宿主机 11434 若已被其他 Ollama 占用，改用 11435；容器内 api 仍走 ollama:11434
-    ports:
-      - "11435:11434"
+    # 不映射宿主机端口：Windows 常保留 11435-11534，且 api 通过服务名 ollama:11434 访问
+    # 拉模型：docker compose exec ollama ollama pull qwen2.5:7b
     volumes:
       - ollama_data:/root/.ollama
     restart: unless-stopped
-    gpus: all
     environment:
       # 模型常驻显存，避免每次请求重新加载
       OLLAMA_KEEP_ALIVE: "24h"
